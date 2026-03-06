@@ -3,7 +3,6 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-let mongoose = require('mongoose')
 
 
 var app = express();
@@ -25,18 +24,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C6');
-mongoose.connection.on('connected', function () {
-  console.log("connected");
-})
-mongoose.connection.on('disconnected', function () {
-  console.log("disconnected");
-})
+// ─── Local in-memory mode (không cần MongoDB) ────────────────────────────────
+console.log('🟢 Running in LOCAL mode – no database required.');
 
 app.use('/', require('./routes/index'));
 app.use('/api/v1/users', require('./routes/users'));
-app.use('/api/v1/products', require('./routes/products'))
-app.use('/api/v1/categories', require('./routes/categories'))
+app.use('/api/v1/roles', require('./routes/roles'));
+// app.use('/api/v1/products', require('./routes/products'));
+// app.use('/api/v1/categories', require('./routes/categories'));
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
